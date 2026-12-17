@@ -4,15 +4,12 @@
 
 Plugin de plateforme dynamique Homebridge permettant de superviser et piloter une instance SABnzbd depuis Apple Maison.
 
-> Version initiale : ce plugin est actuellement en `0.1.0`.
-
 > Note de sécurité : les actions destructrices SABnzbd ne sont volontairement pas implémentées. Le plugin ne peut pas supprimer de téléchargements, purger la file, effacer l'historique, arrêter SABnzbd ou redémarrer SABnzbd.
 
 ## Compatibilite
 
-- Homebridge : `^2.0.0`
-- Node.js : `^22 || ^24`
-- SABnzbd : API stable 5.x, développé contre SABnzbd 5.0.4
+- Consultez `engines` dans [`package.json`](https://github.com/deadbone/homebridge-sabnzbd/blob/main/package.json) pour connaître les versions de Homebridge et de Node.js prises en charge. Choisissez une version de Node.js compatible avec votre installation Homebridge.
+- SABnzbd avec son API HTTP JSON stable
 - Type de plugin : plateforme dynamique
 - Format de module : ESM
 

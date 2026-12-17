@@ -2,9 +2,8 @@
 
 ## Requirements
 
-- Homebridge `^2.0.0`
-- Node.js `^22 || ^24`
-- SABnzbd stable 5.x API
+- Check `engines` in [`package.json`](https://github.com/deadbone/homebridge-sabnzbd/blob/main/package.json) for supported Homebridge and Node.js releases. Use a Node.js release supported by your Homebridge installation.
+- SABnzbd with the stable HTTP JSON API
 
 ## Homebridge UI
 
@@ -36,9 +35,8 @@ Then add the `Sabnzbd` platform in your Homebridge configuration.
 
 ## Prérequis
 
-- Homebridge `^2.0.0`
-- Node.js `^22 || ^24`
-- API SABnzbd stable 5.x
+- Consultez `engines` dans [`package.json`](https://github.com/deadbone/homebridge-sabnzbd/blob/main/package.json) pour connaître les versions de Homebridge et de Node.js prises en charge. Choisissez une version de Node.js compatible avec votre installation Homebridge.
+- API HTTP JSON stable de SABnzbd
 
 ## Homebridge UI
 

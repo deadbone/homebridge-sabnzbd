@@ -6,8 +6,6 @@
 
 Dynamic Homebridge platform plugin for monitoring and controlling a SABnzbd instance from Apple Home.
 
-> Initial release: this plugin is versioned as `0.1.0`.
-
 > Safety notice: destructive SABnzbd actions are intentionally not implemented. The plugin cannot delete downloads, purge the queue, clear history, shut down SABnzbd, or restart SABnzbd.
 
 The plugin uses the official SABnzbd HTTP JSON API:
@@ -20,13 +18,12 @@ HTTPS can be configured by using an `https://` URL. The plugin does not disable 
 
 ### Compatibility
 
-- Homebridge: `^2.0.0`
-- Node.js: `^22 || ^24`
-- SABnzbd: stable 5.x API, developed against SABnzbd 5.0.4
+- Check `engines` in [`package.json`](https://github.com/deadbone/homebridge-sabnzbd/blob/main/package.json) for supported Homebridge and Node.js releases. Use a Node.js release supported by your Homebridge installation.
+- SABnzbd with the stable HTTP JSON API
 - Plugin type: dynamic platform
 - Module format: ESM
 
-Homebridge 2 compatibility is based on the official dynamic platform model and uses `onGet` and `onSet` characteristic handlers.
+Homebridge compatibility is based on the official dynamic platform model and uses `onGet` and `onSet` characteristic handlers.
 
 ### What It Exposes
 
@@ -209,21 +206,19 @@ Before the first automated publish, configure the npm package Trusted Publisher:
 Release checklist:
 
 1. Confirm repository, bugs, homepage, author, and license metadata.
-2. Update `package.json` version and `CHANGELOG.md`.
+2. Update the version in the manifest and lockfile. Describe the changes in `CHANGELOG.md`.
 3. Run `npm run lint`, `npm run build`, `npm test`, and `npm pack --dry-run`.
 4. Commit the release changes.
-5. Create and push a matching tag, for example `git tag v0.1.0 && git push origin v0.1.0`.
+5. Create and push the matching `v<version>` tag.
 6. Create the GitHub Release after the workflow publishes the package.
 
-The publish workflow runs only for tags matching `v*`. It installs Node.js 24.x and the latest npm, runs `npm ci`, verifies that the tag is exactly `v${package.json.version}`, runs lint, build, tests, and `npm pack --dry-run`, then publishes with `npm publish` using npm Trusted Publishing.
+The publish workflow runs only for tags matching `v*`. It installs Node.js and the latest npm, runs `npm ci`, verifies that the tag is exactly `v${package.json.version}`, runs lint, build, tests, and `npm pack --dry-run`, then publishes with `npm publish` using npm Trusted Publishing.
 
 For a future scoped package, use `npm publish --access=public` in the workflow for the first scoped publication.
 
 ## Francais
 
 Plugin de plateforme dynamique Homebridge permettant de superviser et piloter une instance SABnzbd depuis Apple Maison.
-
-> Version initiale : ce plugin est actuellement en `0.1.0`.
 
 > Note de sécurité : les actions destructrices SABnzbd ne sont volontairement pas implémentées. Le plugin ne peut pas supprimer de téléchargements, purger la file, effacer l'historique, arrêter SABnzbd ou redémarrer SABnzbd.
 
@@ -237,13 +232,12 @@ HTTPS peut être configuré avec une URL `https://`. Le plugin ne désactive pas
 
 ### Compatibilite
 
-- Homebridge : `^2.0.0`
-- Node.js : `^22 || ^24`
-- SABnzbd : API stable 5.x, développé contre SABnzbd 5.0.4
+- Consultez `engines` dans [`package.json`](https://github.com/deadbone/homebridge-sabnzbd/blob/main/package.json) pour connaître les versions de Homebridge et de Node.js prises en charge. Choisissez une version de Node.js compatible avec votre installation Homebridge.
+- SABnzbd avec son API HTTP JSON stable
 - Type de plugin : plateforme dynamique
 - Format de module : ESM
 
-La compatibilité Homebridge 2 repose sur le modèle officiel de plateforme dynamique et utilise les gestionnaires de caractéristiques `onGet` et `onSet`.
+La compatibilité Homebridge repose sur le modèle officiel de plateforme dynamique et utilise les gestionnaires de caractéristiques `onGet` et `onSet`.
 
 ### Ce Que Le Plugin Expose
 
@@ -426,12 +420,12 @@ Avant la première publication automatisée, configurez le Trusted Publisher du 
 Checklist de release :
 
 1. Vérifier les métadonnées repository, bugs, homepage, author et license.
-2. Mettre à jour la version dans `package.json` et `CHANGELOG.md`.
+2. Mettre à jour la version dans le manifeste et le fichier de verrouillage. Décrire les changements dans `CHANGELOG.md`.
 3. Exécuter `npm run lint`, `npm run build`, `npm test` et `npm pack --dry-run`.
 4. Committer les changements de release.
-5. Créer et pousser un tag correspondant, par exemple `git tag v0.1.0 && git push origin v0.1.0`.
+5. Créer et pousser le tag `v<version>` correspondant.
 6. Créer la GitHub Release après publication du paquet par le workflow.
 
-Le workflow de publication s'exécute uniquement pour les tags `v*`. Il installe Node.js 24.x et la dernière version de npm, lance `npm ci`, vérifie que le tag correspond exactement à `v${package.json.version}`, exécute lint, build, tests et `npm pack --dry-run`, puis publie avec `npm publish` via npm Trusted Publishing.
+Le workflow de publication s'exécute uniquement pour les tags `v*`. Il installe Node.js et la dernière version de npm, lance `npm ci`, vérifie que le tag correspond exactement à `v${package.json.version}`, exécute lint, build, tests et `npm pack --dry-run`, puis publie avec `npm publish` via npm Trusted Publishing.
 
 Pour un futur paquet scopé, utiliser `npm publish --access=public` dans le workflow lors de la première publication scopée.
